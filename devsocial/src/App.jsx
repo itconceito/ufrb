@@ -1,4 +1,4 @@
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { SocialProvider } from './context/SocialContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -11,7 +11,7 @@ import NotFound from './pages/NotFound';
 export default function App() {
   return (
     <SocialProvider>
-      <HashRouter>
+      <BrowserRouter>
         <div className="app-layout">
           <Navbar />
           <main className="container main-content">
@@ -25,7 +25,7 @@ export default function App() {
           </main>
           <Footer />
         </div>
-      </HashRouter>
+      </BrowserRouter>
     </SocialProvider>
   );
 }

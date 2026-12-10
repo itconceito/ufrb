@@ -7,7 +7,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container nav-content">
-        <NavLink to="/" className="logo">DevSocial</NavLink>
+        <NavLink to="/" className="logo">DevSocial UFRB</NavLink>
         <nav className="nav-links">
           <NavLink to="/" end>Feed</NavLink>
           <NavLink to="/criar">Novo Post</NavLink>

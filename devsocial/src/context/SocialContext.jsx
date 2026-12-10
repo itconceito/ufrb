@@ -14,7 +14,6 @@ export function SocialProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Usuário logado simulado (ID 1 da API)
   const currentUserId = 1;
 
   useEffect(() => {
@@ -23,7 +22,6 @@ export function SocialProvider({ children }) {
         setLoading(true);
         const { posts: apiPosts, users: apiUsers, comments: apiComments } = await fetchInitialData();
 
-        // Recupera posts criados localmente
         const localPosts = JSON.parse(localStorage.getItem('social_custom_posts') || '[]');
         const localComments = JSON.parse(localStorage.getItem('social_custom_comments') || '[]');
 
@@ -40,7 +38,6 @@ export function SocialProvider({ children }) {
     loadData();
   }, []);
 
-  // Criar novo post e salvar no LocalStorage
   function addPost({ title, body }) {
     const newPost = {
       id: Date.now(),
@@ -56,7 +53,14 @@ export function SocialProvider({ children }) {
     localStorage.setItem('social_custom_posts', JSON.stringify([newPost, ...localPosts]));
   }
 
-  // Alternar curtida e salvar no LocalStorage
+  function deletePost(postId) {
+    setPosts((prev) => prev.filter((post) => post.id !== postId));
+
+    const localPosts = JSON.parse(localStorage.getItem('social_custom_posts') || '[]');
+    const updatedLocal = localPosts.filter((post) => post.id !== postId);
+    localStorage.setItem('social_custom_posts', JSON.stringify(updatedLocal));
+  }
+
   function toggleLike(postId) {
     setLikedIds((prev) => {
       const updated = prev.includes(postId)
@@ -67,7 +71,6 @@ export function SocialProvider({ children }) {
     });
   }
 
-  // Adicionar comentário e salvar no LocalStorage
   function addComment(postId, text) {
     const currentUser = users.find((u) => u.id === currentUserId);
     const newComment = {
@@ -95,6 +98,7 @@ export function SocialProvider({ children }) {
         error,
         currentUserId,
         addPost,
+        deletePost,
         toggleLike,
         addComment,
       }}

@@ -1,7 +1,7 @@
 export default function Footer() {
   return (
     <footer className="footer">
-      <p>DevSocial &copy; 2026 — Projeto Final de Framework JavaScript</p>
+      <p>DevSocial UFRB &copy; 2026 — Projeto Final de Framework JavaScript</p>
     </footer>
   );
 }
