@@ -2,7 +2,7 @@
 
 Aplicação web desenvolvida como **Trabalho 4 (Projeto Final com Framework JavaScript)**, implementando a **Opção 2: Rede Social Simplificada**. O projeto simula uma rede social interativa com consumo de API pública, gerenciamento de estado global, roteamento dinâmico e persistência local de dados.
 
-🔗 **Link do Deploy:** `http://http://141.148.60.105:8085`
+🔗 **Link do Deploy:** `http://141.148.60.105:8085`
 
 ---
 
