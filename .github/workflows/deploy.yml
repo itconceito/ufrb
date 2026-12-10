@@ -20,7 +20,7 @@ jobs:
           node-version: 20
 
       - name: Instalar dependências e compilar
-        working-directory: ./devsolcial
+        working-directory: ./devsocial
         run: |
           npm install
           npx vite build --base=/ufrb/
