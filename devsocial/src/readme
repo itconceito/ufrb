@@ -1,0 +1,63 @@
+# 📱 DevSocial — Rede Social Simplificada
+
+Aplicação web desenvolvida como **Trabalho 4 (Projeto Final com Framework JavaScript)**, implementando a **Opção 2: Rede Social Simplificada**. O projeto simula uma rede social interativa com consumo de API externa, gerenciamento de estado global, roteamento dinâmico e persistência local de dados.
+
+🔗 **Link do Deploy:** [Adicionar link da Vercel / Netlify / GitHub Pages aqui]
+
+---
+
+## ✨ Funcionalidades
+
+- **Feed de Publicações:** Listagem dinâmica de posts consumidos da API pública combinados com publicações criadas localmente.
+- **Criação de Posts:** Formulário dedicado para publicação de novos conteúdos, com persistência imediata no `localStorage`.
+- **Interações (Curtidas e Comentários):** Possibilidade de curtir/descurtir publicações e adicionar comentários em tempo real, salvos localmente no navegador.
+- **Busca Inteligente:** Filtro instantâneo no feed (por título, conteúdo ou autor) e na listagem de usuários (por nome, `@username` ou e-mail).
+- **Perfis de Usuários:** Páginas individuais (`/perfil/:id`) exibindo dados cadastrais e todas as publicações de cada usuário.
+- **Comunidade:** Diretório completo dos usuários cadastrados.
+- **Tratamento de Estados e Rotas:** Indicadores de carregamento (*loading*), mensagens de erro em caso de falha na API e página `404` para rotas inexistentes.
+- **Design Responsivo:** Interface adaptável para dispositivos móveis, tablets e desktops.
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+- **[React 18](https://react.dev/)** — Biblioteca principal para construção da interface baseada em componentes.
+- **[Vite](https://vitejs.dev/)** — Ferramenta de build e servidor de desenvolvimento.
+- **[React Router DOM](https://reactrouter.com/)** — Gerenciamento de rotas SPA, navegação e parâmetros dinâmicos (`/perfil/:id`).
+- **Context API & Hooks (`useState`, `useEffect`, `useContext`)** — Gerenciamento de estado global e ciclo de vida.
+- **CSS3 (Custom Properties, Flexbox e Grid)** — Estilização responsiva sem dependências externas.
+- **[JSONPlaceholder API](https://jsonplaceholder.typicode.com/)** — API REST pública utilizada para carregar posts, usuários e comentários iniciais.
+- **Web Storage API (`localStorage`)** — Persistência local de novos posts, curtidas e comentários.
+
+---
+
+## 📂 Estrutura do Projeto
+
+```text
+rede-social/
+├── public/
+├── src/
+│   ├── components/          # Componentes reutilizáveis
+│   │   ├── CommentSection.jsx
+│   │   ├── ErrorMessage.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Loading.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── PostCard.jsx
+│   │   ├── SearchBar.jsx
+│   │   └── UserCard.jsx
+│   ├── context/             # Estado global da aplicação
+│   │   └── SocialContext.jsx
+│   ├── pages/               # Páginas e rotas principais
+│   │   ├── CreatePost.jsx
+│   │   ├── Feed.jsx
+│   │   ├── NotFound.jsx
+│   │   ├── UserProfile.jsx
+│   │   └── UsersList.jsx
+│   ├── services/            # Integração com API externa
+│   │   └── api.js
+│   ├── App.jsx              # Configuração de rotas
+│   ├── index.css            # Estilos globais e responsividade
+│   └── main.jsx             # Ponto de entrada
+├── package.json
+└── README.md
